@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Cloud Cost Optimization</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #174477;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+button {
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #1749b5;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.result-box {
+    padding: 20px;
+    border-radius: 10px;
+    background: #eaf2ff;
+    text-align: center;
+}
+
+.result-box h3 {
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 28px;
+    font-weight: bold;
+    color: #174477;
+}
+
+.saving {
+    background: #dcfce7;
+    color: #166534;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #eaf2ff;
+}
+
+ul {
+    padding-left: 22px;
+    line-height: 2;
+}
+
+.note {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media(max-width:600px) {
+    table {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Cost Optimization in Multi-Cloud Deployment</h1>
+    <p>Compare Cloud Costs and Find the Most Cost-Effective Option</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Cloud Usage Details</h2>
+
+        <label>Compute Usage (Hours per Month)</label>
+        <input type="number" id="hours" value="300" min="0">
+
+        <label>Storage Required (GB)</label>
+        <input type="number" id="storage" value="100" min="0">
+
+        <label>Data Transfer (GB)</label>
+        <input type="number" id="transfer" value="50" min="0">
+
+        <label>Workload Type</label>
+        <select id="workload">
+            <option value="steady">Steady Workload</option>
+            <option value="variable">Variable Workload</option>
+        </select>
+
+        <button onclick="calculateCost()">Calculate Cloud Cost</button>
+
+        <p class="note">
+            This project uses illustrative sample pricing.
+            It does not represent live cloud provider prices.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Monthly Cost Comparison</h2>
+
+        <div class="results">
+
+            <div class="result-box">
+                <h3>AWS Estimated Cost</h3>
+                <div class="price" id="awsCost">$0.00</div>
+            </div>
+
+            <div class="result-box">
+                <h3>Azure Estimated Cost</h3>
+                <div class="price" id="azureCost">$0.00</div>
+            </div>
+
+            <div class="result-box saving">
+                <h3>Estimated Savings</h3>
+                <div class="price" id="savings">0%</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Cost Breakdown</h2>
+
+        <table>
+            <tr>
+                <th>Service</th>
+                <th>AWS</th>
+                <th>Azure</th>
+            </tr>
+
+            <tr>
+                <td>Compute Cost</td>
+                <td id="awsCompute">$0</td>
+                <td id="azureCompute">$0</td>
+            </tr>
+
+            <tr>
+                <td>Storage Cost</td>
+                <td id="awsStorage">$0</td>
+                <td id="azureStorage">$0</td>
+            </tr>
+
+            <tr>
+                <td>Data Transfer Cost</td>
+                <td id="awsTransfer">$0</td>
+                <td id="azureTransfer">$0</td>
+            </tr>
+
+            <tr>
+                <th>Total Monthly Cost</th>
+                <th id="awsTotal">$0</th>
+                <th id="azureTotal">$0</th>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Optimization Recommendations</h2>
+        <ul id="recommendations">
+            <li>Choose cloud resources according to actual usage.</li>
+            <li>Avoid unnecessary cloud resource consumption.</li>
+            <li>Monitor storage and data transfer expenses.</li>
+            <li>Use cost monitoring and budget alerts.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Project Conclusion</h2>
+        <p id="conclusion">
+            Enter cloud usage details and calculate the estimated costs
+            to compare AWS and Azure.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    <p>Multi-Cloud Cost Optimization Project | Student Project</p>
+</footer>
+
+<script>
+
+function calculateCost() {
+
+    let hours = Math.max(0, Number(document.getElementById("hours").value) || 0);
+    let storage = Math.max(0, Number(document.getElementById("storage").value) || 0);
+    let transfer = Math.max(0, Number(document.getElementById("transfer").value) || 0);
+
+    let workload = document.getElementById("workload").value;
+
+    // Illustrative sample rates, not actual provider quotations.
+    let awsComputeRate = workload === "steady" ? 0.04 : 0.045;
+    let azureComputeRate = workload === "steady" ? 0.043 : 0.042;
+
+    let awsCompute = hours * awsComputeRate;
+    let azureCompute = hours * azureComputeRate;
+
+    let awsStorage = storage * 0.10;
+    let azureStorage = storage * 0.095;
+
+    let awsTransfer = transfer * 0.08;
+    let azureTransfer = transfer * 0.075;
+
+    let awsTotal = awsCompute + awsStorage + awsTransfer;
+    let azureTotal = azureCompute + azureStorage + azureTransfer;
+
+    let lowerCost = Math.min(awsTotal, azureTotal);
+    let higherCost = Math.max(awsTotal, azureTotal);
+
+    let saving = higherCost > 0
+        ? ((higherCost - lowerCost) / higherCost) * 100
+        : 0;
+
+    function money(value) {
+        return "$" + value.toFixed(2);
+    }
+
+    document.getElementById("awsCost").innerText = money(awsTotal);
+    document.getElementById("azureCost").innerText = money(azureTotal);
+    document.getElementById("savings").innerText = saving.toFixed(2) + "%";
+
+    document.getElementById("awsCompute").innerText = money(awsCompute);
+    document.getElementById("azureCompute").innerText = money(azureCompute);
+
+    document.getElementById("awsStorage").innerText = money(awsStorage);
+    document.getElementById("azureStorage").innerText = money(azureStorage);
+
+    document.getElementById("awsTransfer").innerText = money(awsTransfer);
+    document.getElementById("azureTransfer").innerText = money(azureTransfer);
+
+    document.getElementById("awsTotal").innerText = money(awsTotal);
+    document.getElementById("azureTotal").innerText = money(azureTotal);
+
+    let winner = awsTotal <= azureTotal ? "AWS" : "Azure";
+
+    document.getElementById("recommendations").innerHTML = `
+        <li>Compare AWS and Azure costs before deployment.</li>
+        <li>Choose ${winner} based on this sample cost estimate.</li>
+        <li>Optimize unused compute resources.</li>
+        <li>Use suitable storage options to reduce expenses.</li>
+        <li>Monitor monthly cloud spending regularly.</li>
+    `;
+
+    document.getElementById("conclusion").innerText =
+        winner + " has the lower estimated monthly cost in this demo. " +
+        "The estimated cost difference is " +
+        money(higherCost - lowerCost) +
+        ". Actual prices may vary by region and service configuration.";
+}
+
+calculateCost();
+
+</script>
+
+</body>
+</html>
